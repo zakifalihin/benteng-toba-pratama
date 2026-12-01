@@ -25,6 +25,7 @@ export default function TentangPage() {
     <>
       <PageHeader
         breadcrumbLabel="Tentang Kami"
+        breadcrumbPath="/tentang/"
         eyebrow="Profil Perusahaan"
         title="Tentang Benteng Toba Pratama"
         description="Perusahaan lokal Makassar yang menghubungkan sentra produksi kelapa Sulawesi Selatan dengan kebutuhan bahan baku pabrik-pabrik industri."

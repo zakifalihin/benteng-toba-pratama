@@ -28,6 +28,7 @@ export default function KontakPage() {
     <>
       <PageHeader
         breadcrumbLabel="Kontak"
+        breadcrumbPath="/kontak/"
         eyebrow="Hubungi Tim Pengadaan"
         title="Hubungi Kami & Permintaan Penawaran"
         description="Kirimkan rincian kebutuhan komoditas pabrik Anda melalui formulir RFQ atau email resmi kami di Makassar."

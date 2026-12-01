@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ParallaxSection } from "@/components/ParallaxSection";
+import { COMPANY_INFO } from "@/data/charcoal-data";
 
 interface PageHeaderProps {
   breadcrumbLabel: string;
+  breadcrumbPath?: string;
   eyebrow?: string;
   title: string;
   description?: string;
@@ -13,12 +15,34 @@ interface PageHeaderProps {
 
 export function PageHeader({
   breadcrumbLabel,
+  breadcrumbPath,
   eyebrow,
   title,
   description,
   imageSrc = "/images/warehouse-qc.jpg",
   imageAlt = "",
 }: PageHeaderProps) {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: `${COMPANY_INFO.siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: breadcrumbLabel,
+        ...(breadcrumbPath
+          ? { item: `${COMPANY_INFO.siteUrl}${breadcrumbPath}` }
+          : {}),
+      },
+    ],
+  };
+
   return (
     <ParallaxSection
       imageSrc={imageSrc}
@@ -27,6 +51,10 @@ export function PageHeader({
       priority
       overlayClassName="bg-gradient-to-r from-[#111518]/88 via-[#111518]/75 to-[#111518]/55"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <nav
           aria-label="Breadcrumb"

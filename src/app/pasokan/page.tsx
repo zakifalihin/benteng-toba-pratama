@@ -25,6 +25,7 @@ export default function PasokanPage() {
     <>
       <PageHeader
         breadcrumbLabel="Alur Pasokan"
+        breadcrumbPath="/pasokan/"
         eyebrow="Operasional & Pengawasan Mutu"
         title="Alur Pasokan & Standar Kontrol Mutu"
         description="Proses pengadaan yang terstruktur dari sentra kebun kelapa Sulawesi Selatan hingga pengiriman langsung ke fasilitas pabrik mitra di Makassar dan sekitarnya."

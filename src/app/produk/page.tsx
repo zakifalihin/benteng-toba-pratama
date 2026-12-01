@@ -25,6 +25,7 @@ export default function ProdukPage() {
     <>
       <PageHeader
         breadcrumbLabel="Produk"
+        breadcrumbPath="/produk/"
         eyebrow="Katalog Komoditas"
         title="Komoditas & Spesifikasi Teknis"
         description="Parameter teknis berikut merupakan standar pasokan rutin kami. Ukuran ayakan, batas kadar air, dan kemasan dapat disesuaikan dengan standar pengadaan pabrik melalui verifikasi sampel pra-kontrak."

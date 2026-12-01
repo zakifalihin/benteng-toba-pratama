@@ -5,6 +5,7 @@ import { COMPANY_INFO } from "@/data/charcoal-data";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StructuredData } from "@/components/StructuredData";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta-sans",
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-clip bg-white text-[#111518] selection:bg-[#007A00] selection:text-white">
+        <GoogleAnalytics />
         <StructuredData />
         <Navbar />
         <main className="flex-1 overflow-x-clip">{children}</main>

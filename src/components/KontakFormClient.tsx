@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Send, CheckCircle2, Copy, Check, ArrowUpRight } from "lucide-react";
 import { COMPANY_INFO } from "@/data/charcoal-data";
+import { trackGaEvent } from "@/components/GoogleAnalytics";
 
 interface RfqFormState {
   fullNameAndTitle: string;
@@ -61,6 +62,10 @@ export function KontakFormClient() {
 
     const summary = lines.join("\n");
     setSubmittedSummary(summary);
+    trackGaEvent("rfq_submit", {
+      commodity: form.commodity,
+      monthly_volume: form.monthlyVolume,
+    });
 
     const mailtoUrl = `${COMPANY_INFO.emailHref}?subject=${encodeURIComponent(
       `[RFQ ${form.commodity}] ${form.companyName} — ${form.monthlyVolume} Ton/Bln`
